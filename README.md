@@ -4,7 +4,7 @@
 
 ScreenKit puts your screens inside a simulated phone: iPhone, Android, or the folding **iPhone Duo**, each with its real screen size and safe areas. Around the phone you get tools for looking closely at what you've made: slow-motion replay for inspecting animations, quick screenshots, and a safe-zone overlay. What you build in it is up to you.
 
-https://github.com/user-attachments/assets/5b6f5f5c-72b9-4b91-b23c-1898bd9ea125
+https://github.com/user-attachments/assets/0988d82e-e33a-451d-b8ba-55ba56f22eb6
 
 ## What's included
 
