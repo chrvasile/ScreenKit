@@ -1,7 +1,7 @@
 {
   "name": "screenkit",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prototype mobile apps inside realistic phone shells: iPhone, Android, and the folding iPhone Duo. Replay interactions in slow motion, grab quick screenshots, and check safe areas.",
   "license": "MIT",
   "author": "Christian Vasile",

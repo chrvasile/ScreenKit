@@ -4,20 +4,27 @@
 // do anything. The model belongs to Apple and is NOT part of this MIT-licensed template: it is
 // fetched from apple.com onto your machine, never committed. If the download fails (offline, or
 // Apple moved the file) this only prints a note; the template still runs, with a flat iPhone Duo.
-import { mkdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MODEL_URL =
   'https://www.apple.com/105/media/us/iphone-duo/2026/' +
   '9305e4b9-72d9-4c05-9381-b572adadd5e5/ar/iPhone_Duo_e-sim_Star-White_Variant.usdz';
+// The fingerprint (SHA-256) of the exact file ScreenKit was built and tested with. A download
+// that doesn't match it is not saved, so a changed or tampered file can never end up in the app.
+// If Apple replaces the model, check the new file and update this value along with MODEL_URL.
+const MODEL_SHA256 = '5cab2ea636da0bc0b06c8abf4809843498f7c1d680042b4f95e383b5c6a718b2';
 const TIMEOUT_MS = 60_000;
 const MIN_BYTES = 1_000_000; // anything smaller is an error page, not the model
 
 const folder = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'duo-model');
 const target = resolve(folder, 'iPhone_Duo.usdz');
 
-const exists = await stat(target).then((file) => file.size >= MIN_BYTES, () => false);
+const fingerprint = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+const exists = await readFile(target).then((bytes) => fingerprint(bytes) === MODEL_SHA256, () => false);
 if (!exists) {
   try {
     console.log("Downloading Apple's iPhone Duo 3D model (about 8 MB, one time)...");
@@ -27,6 +34,9 @@ if (!exists) {
     // A .usdz is a zip archive: it starts with "PK".
     if (bytes.length < MIN_BYTES || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
       throw new Error('the download was not a 3D model');
+    }
+    if (fingerprint(bytes) !== MODEL_SHA256) {
+      throw new Error('apple.com sent a different file from the one ScreenKit was tested with, so it was not saved');
     }
     await mkdir(folder, { recursive: true });
     const partial = `${target}.partial`;
