@@ -1,0 +1,66 @@
+{
+  "name": "screenkit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prototype mobile apps inside realistic phone shells: iPhone, Android, and the folding iPhone Duo. Replay interactions in slow motion, grab quick screenshots, and check safe areas.",
+  "license": "MIT",
+  "author": "Christian Vasile",
+  "homepage": "https://github.com/chrvasile/ScreenKit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrvasile/ScreenKit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chrvasile/ScreenKit/issues"
+  },
+  "keywords": [
+    "prototyping",
+    "prototype",
+    "mobile",
+    "phone",
+    "ios",
+    "android",
+    "foldable",
+    "design-system",
+    "design-tools",
+    "react",
+    "vite",
+    "template"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/fetch-duo-model.mjs",
+    "predev": "node scripts/fetch-duo-model.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/fetch-duo-model.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "import:icons": "node scripts/import-svg-icons.mjs",
+    "add:icons": "node scripts/add-tabler-icons.mjs"
+  },
+  "dependencies": {
+    "allo-font": "^1.2.3",
+    "framer-motion": "^11.11.17",
+    "html-to-image": "^1.11.13",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.7",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.3"
+  }
+}

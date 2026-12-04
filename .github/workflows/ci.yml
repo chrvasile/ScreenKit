@@ -1,0 +1,31 @@
+# Runs on every pull request and every change to main: checks that the project still type-checks
+# and builds. A red cross on a pull request means one of these steps failed.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # --ignore-scripts and calling the tools directly skips the download of Apple's iPhone Duo
+      # model, which these checks don't need.
+      - run: npm ci --ignore-scripts
+      - run: npx tsc -b
+      - run: npx vite build

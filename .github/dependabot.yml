@@ -1,0 +1,13 @@
+# Dependabot: GitHub opens a pull request when a watched package publishes a new version.
+# For now it only watches Allo (the allo-font package), ScreenKit's typeface. To watch every
+# package, remove the "allow" list.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: allo-font
+    commit-message:
+      prefix: Allo
