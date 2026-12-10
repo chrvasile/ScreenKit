@@ -43,7 +43,7 @@
     "add:icons": "node scripts/add-tabler-icons.mjs"
   },
   "dependencies": {
-    "allo-font": "^1.2.3",
+    "allo-font": "^1.2.4",
     "framer-motion": "^11.11.17",
     "html-to-image": "^1.11.13",
     "react": "^19.0.0",
