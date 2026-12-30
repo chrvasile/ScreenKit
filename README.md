@@ -6,6 +6,25 @@ ScreenKit puts your screens inside a simulated phone: iPhone, Android, or the fo
 
 https://github.com/user-attachments/assets/0988d82e-e33a-451d-b8ba-55ba56f22eb6
 
+## Get started
+
+You need [Node.js](https://nodejs.org) 20 or newer. In a terminal, run:
+
+```bash
+npx create-screenkit my-prototype
+```
+
+This makes a folder called `my-prototype` with a fresh copy of ScreenKit in it and installs what it needs. Then start it:
+
+```bash
+cd my-prototype
+npm run dev
+```
+
+Open the address it shows in your browser. Your first screen is in `src/prototype/screens/HomeScreen.tsx`.
+
+The command only creates new projects. If the folder already has files in it, it stops and changes nothing.
+
 ## What's included
 
 - **Phone frame** — a choice of devices: Small / Medium / Large iPhones (notch, original Dynamic Island, and new Dynamic Island), an Android phone (Pixel 8), and the iPhone Duo. Each uses the real device's screen size and safe areas, with a safe-zone overlay.
