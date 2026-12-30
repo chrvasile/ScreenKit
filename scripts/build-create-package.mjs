@@ -19,6 +19,7 @@ const template = join(dist, 'template');
 
 // Not useful in someone's own project. A trailing slash means the whole folder.
 const LEFT_OUT = [
+  '.claude/rules/', // notes for releasing ScreenKit itself
   '.github/',
   'create-screenkit/',
   'scripts/build-create-package.mjs',
