@@ -1,7 +1,7 @@
 {
   "name": "screenkit",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Prototype mobile apps inside realistic phone shells: iPhone, Android, and the folding iPhone Duo. Replay interactions in slow motion, grab quick screenshots, and check safe areas.",
   "license": "MIT",
   "author": "Christian Vasile",
@@ -40,7 +40,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "import:icons": "node scripts/import-svg-icons.mjs",
-    "add:icons": "node scripts/add-tabler-icons.mjs"
+    "add:icons": "node scripts/add-tabler-icons.mjs",
+    "build:create": "node scripts/build-create-package.mjs"
   },
   "dependencies": {
     "allo-font": "^1.2.5",

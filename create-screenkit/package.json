@@ -1,0 +1,16 @@
+{
+  "name": "create-screenkit",
+  "private": true,
+  "description": "Start a new ScreenKit project: prototype mobile apps inside realistic iPhone, Android, and iPhone Duo shells.",
+  "type": "module",
+  "bin": {
+    "create-screenkit": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "template"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
